@@ -1,0 +1,102 @@
+/* Con Coté: componentes (Fase 3). Requiere tokens.css */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: var(--c-fondo); color: var(--c-texto); font-family: var(--f-base); font-size: var(--t-cuerpo); font-weight: var(--p-normal); line-height: var(--lh-texto); }
+h1, h2, h3 { line-height: var(--lh-titulo); margin: 0 0 var(--e-4); }
+h1 { font-size: var(--t-portada); font-weight: var(--p-liviano); }
+h1 strong, h2 strong { font-weight: var(--p-fuerte); }
+h2 { font-size: var(--t-h2); font-weight: var(--p-liviano); }
+h3 { font-size: var(--t-h3); font-weight: var(--p-fuerte); }
+p { margin: 0 0 var(--e-4); }
+a { color: var(--c-accion); }
+:focus-visible { outline: 3px solid var(--c-foco); outline-offset: 3px; }
+.contenedor { max-width: var(--ancho-max); margin: 0 auto; padding-left: var(--e-4); padding-right: var(--e-4); }
+.seccion { padding-top: var(--e-8); }
+.t2 { color: var(--c-texto-2); }
+.t3 { color: var(--c-texto-3); font-size: var(--t-chico); }
+.saltar { position: absolute; left: var(--e-4); top: -100px; background: var(--c-superficie); padding: var(--e-2) var(--e-4); border-radius: var(--r-pildora); z-index: 20; }
+.saltar:focus { top: var(--e-2); }
+
+/* Navegación en píldoras */
+.nav { position: sticky; top: var(--e-3); z-index: 10; }
+.nav ul { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center; list-style: none; margin: 0; padding: var(--e-2); background: var(--c-superficie); border-radius: var(--r-grande); box-shadow: var(--s-suave); }
+.nav a { display: inline-block; padding: var(--e-2) var(--e-4); border-radius: var(--r-pildora); color: var(--c-texto); text-decoration: none; font-size: var(--t-chico); font-weight: var(--p-fuerte); transition: background var(--d-rapida) var(--curva); }
+.nav a:hover { background: var(--c-accion-suave); color: var(--c-accion); }
+.nav .nav-cta { margin-left: auto; }
+.nav .nav-cta a { background: var(--c-accion); color: var(--c-sobre-accion); }
+.nav .nav-cta a:hover { background: var(--c-accion-hover); color: var(--c-sobre-accion); }
+
+/* Botones */
+.botones { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+.boton { display: inline-block; border-radius: var(--r-pildora); padding: var(--e-3) var(--e-5); font: var(--p-fuerte) var(--t-cuerpo) var(--f-base); border: 2px solid var(--c-accion); text-decoration: none; cursor: pointer; transition: background var(--d-rapida) var(--curva); }
+.boton-principal { background: var(--c-accion); color: var(--c-sobre-accion); }
+.boton-principal:hover { background: var(--c-accion-hover); border-color: var(--c-accion-hover); }
+.boton-secundario { background: transparent; color: var(--c-accion); }
+.boton-secundario:hover { background: var(--c-accion-suave); }
+
+/* Título con cápsula (reemplazar por foto propia con <img class="capsula" alt="...">) */
+.capsula { display: inline-block; width: 1.6em; height: 0.72em; border-radius: var(--r-pildora); background: var(--c-durazno); object-fit: cover; vertical-align: baseline; }
+
+/* Tarjetas de producto */
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--e-5); }
+.producto { border-radius: var(--r-grande); padding: var(--e-6); }
+.producto-verde { background: var(--c-verde-suave); }
+.producto-verde h3 { color: var(--c-verde); }
+.producto-rosa { background: var(--c-rosa-suave); }
+.producto-rosa h3 { color: var(--c-rosa); }
+.producto-foto { background: var(--c-superficie); border-radius: var(--r-tarjeta); min-height: 200px; display: grid; place-items: center; margin-bottom: var(--e-5); padding: var(--e-4); text-align: center; }
+
+/* Cifras (solo datos reales, con su fuente) */
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-3); margin: var(--e-5) 0 var(--e-2); padding: 0; list-style: none; }
+.cifras li { background: var(--c-superficie); border-radius: var(--r-tarjeta); padding: var(--e-3); text-align: center; }
+.cifras b { display: block; font-size: var(--t-h3); }
+.cifras span { font-size: var(--t-chico); color: var(--c-texto-2); }
+
+/* Sección de pregunta con pasos */
+.pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--e-4); list-style: none; padding: 0; counter-reset: paso; }
+.pasos li { counter-increment: paso; border-radius: var(--r-grande); padding: var(--e-6); background: var(--c-lila); }
+.pasos li:nth-child(2) { background: var(--c-celeste); }
+.pasos li:nth-child(3) { background: var(--c-mantequilla); }
+.pasos li::before { content: counter(paso); display: block; font-size: var(--t-h2); font-weight: var(--p-fuerte); line-height: 1; margin-bottom: var(--e-3); }
+.respuesta { background: var(--c-superficie); border-radius: var(--r-grande); padding: var(--e-6); box-shadow: var(--s-suave); }
+
+/* Testimonio */
+.testimonio { margin: 0; background: var(--c-menta); border-radius: var(--r-grande); padding: var(--e-6); }
+
+/* Formulario que abre WhatsApp */
+.formulario { display: grid; gap: var(--e-4); max-width: 560px; }
+.formulario label { display: grid; gap: var(--e-1); font-weight: var(--p-fuerte); font-size: var(--t-chico); }
+.formulario input, .formulario select, .formulario textarea { font: var(--p-normal) var(--t-cuerpo) var(--f-base); color: var(--c-texto); background: var(--c-superficie); border: 2px solid var(--c-texto-3); border-radius: var(--r-chico); padding: var(--e-3); width: 100%; }
+.formulario input:hover, .formulario select:hover, .formulario textarea:hover { border-color: var(--c-accion); }
+.estado { min-height: 1.6em; color: var(--c-error); font-size: var(--t-chico); margin: 0; }
+
+/* Pie */
+.pie { margin-top: var(--e-8); border-top: 1px solid var(--c-linea); padding-top: var(--e-6); padding-bottom: var(--e-6); color: var(--c-texto-3); font-size: var(--t-chico); }
+
+/* Recuadro [por completar] */
+.pendiente { display: inline-block; background: var(--c-pendiente-fondo); color: var(--c-pendiente-texto); border: 2px dashed var(--c-pendiente-borde); border-radius: var(--r-chico); padding: 0 var(--e-3); }
+
+/* Aparición al hacer scroll (solo con JavaScript activo) */
+.js .aparece { opacity: 0; transform: translateY(16px); transition: opacity var(--d-entrada) var(--curva), transform var(--d-entrada) var(--curva); }
+.js .aparece.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .aparece { opacity: 1; transform: none; }
+}
+
+/* Detalles desplegables y listas dentro de respuestas */
+details { margin: 0 0 var(--e-4); background: var(--c-superficie); border-radius: var(--r-chico); padding: var(--e-3) var(--e-4); }
+summary { cursor: pointer; font-weight: var(--p-fuerte); border-radius: var(--r-chico); }
+summary:hover { color: var(--c-accion); }
+details[open] summary { margin-bottom: var(--e-3); }
+.respuesta ul { margin: 0 0 var(--e-4); padding-left: var(--e-5); }
+.pendiente { overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .producto, .pasos li, .respuesta { padding: var(--e-5); }
+  .nav a { padding: var(--e-2) var(--e-3); }
+  .nav { position: static; }
+}
+
+/* Pasos: una columna en celular, tres desde tablet */
+.pasos { grid-template-columns: 1fr; }
+@media (min-width: 700px) { .pasos { grid-template-columns: repeat(3, 1fr); } }

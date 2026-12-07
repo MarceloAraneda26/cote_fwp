@@ -1,0 +1,92 @@
+/* Con Coté: tokens de diseño (Fase 2). Todo color de texto tiene su contraste medido en docs/contraste.md */
+:root {
+  /* Fondos */
+  --c-fondo: #FAFAF8;
+  --c-superficie: #FFFFFF;
+  --c-linea: #E6E0E4;
+
+  /* Texto: 3 niveles */
+  --c-texto: #1F1A22;
+  --c-texto-2: #4A4250;
+  --c-texto-3: #6B6272;
+
+  /* Marca y acción */
+  --c-marca: #7A2E5D;
+  --c-accion: #7A2E5D;
+  --c-accion-hover: #5E2147;
+  --c-sobre-accion: #FFFFFF;
+  --c-accion-suave: #F6E8F0; /* hover del botón secundario */
+  --c-foco: #1D4ED8;
+
+  /* Pasteles, siempre con --c-sobre-pastel encima */
+  --c-durazno: #FFD8C7;
+  --c-lila: #E7D9F5;
+  --c-menta: #D5EEDC;
+  --c-mantequilla: #FFEFB0;
+  --c-celeste: #CFE3FA;
+  --c-sobre-pastel: #1F1A22;
+
+  /* Colores por producto */
+  --c-verde: #47660F;          /* texto y bordes de 24BURN */
+  --c-verde-suave: #E6F1C9;
+  --c-rosa: #8A1D55;           /* texto y bordes de RENÖVA+ */
+  --c-rosa-suave: #F9DEEA;
+
+  /* Estados */
+  --c-exito: #1E6B3A;
+  --c-aviso: #8A5300;
+  --c-error: #B3261E;
+
+  /* Recuadro [por completar] */
+  --c-pendiente-fondo: #FFF4D6;
+  --c-pendiente-borde: #A86A10;
+  --c-pendiente-texto: #5C3B00;
+
+  /* Tipografía: una familia con respaldo del sistema */
+  --f-base: "Urbanist", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --t-portada: clamp(2.5rem, 1.5rem + 4.4vw, 5.5rem);
+  --t-h2: clamp(1.875rem, 1.35rem + 2.2vw, 3.25rem);
+  --t-h3: clamp(1.3125rem, 1.15rem + 0.7vw, 1.75rem);
+  --t-cuerpo: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --t-chico: 0.9375rem;
+  --p-liviano: 300;
+  --p-normal: 500;
+  --p-fuerte: 700;
+  --lh-titulo: 1.1;
+  --lh-texto: 1.6;
+
+  /* Radios */
+  --r-chico: 12px;
+  --r-tarjeta: 24px;
+  --r-grande: 32px;
+  --r-pildora: 999px;
+
+  /* Espaciado */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --e-6: 32px;
+  --e-7: 48px;
+  --e-8: clamp(64px, 40px + 6vw, 128px);
+  --ancho-max: 1120px;
+
+  /* Sombras (pocas) */
+  --s-suave: 0 2px 12px rgba(31, 26, 34, 0.07);
+  --s-alta: 0 10px 30px rgba(31, 26, 34, 0.12);
+
+  /* Movimiento */
+  --d-rapida: 150ms;
+  --d-media: 350ms;
+  --d-entrada: 600ms;
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-rapida: 0ms;
+    --d-media: 0ms;
+    --d-entrada: 0ms;
+  }
+}
