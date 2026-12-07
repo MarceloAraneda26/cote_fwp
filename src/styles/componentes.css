@@ -100,3 +100,4 @@ details[open] summary { margin-bottom: var(--e-3); }
 /* Pasos: una columna en celular, tres desde tablet */
 .pasos { grid-template-columns: 1fr; }
 @media (min-width: 700px) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+.producto-foto img { max-width: 100%; height: auto; border-radius: var(--r-chico); }

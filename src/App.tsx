@@ -15,7 +15,6 @@ export default function App() {
 
         <Seccion id="sobre" titulo={<>¿<strong>Quién</strong> soy?</>}>
           <div className="respuesta">
-            <p><span className="pendiente">[por completar: foto propia]</span></p>
             <p><Dato valor={datos.relato} falta="por completar: dos o tres líneas en primera persona, sin promesas de salud ni de peso" /></p>
           </div>
         </Seccion>
@@ -32,7 +31,7 @@ export default function App() {
               <li>Si eres sensible a la cafeína, tenlo presente: 24BURN la contiene.</li>
               <li>No superes la porción indicada en el envase.</li>
             </ul>
-            <p>Resolución sanitaria: <Dato valor={datos.resolucionSanitaria} /></p>
+            {datos.resolucionSanitaria && <p>Resolución sanitaria: {datos.resolucionSanitaria}</p>}
           </div>
         </Seccion>
 
@@ -57,9 +56,9 @@ export default function App() {
       </main>
 
       <footer className="pie contenedor">
-        <p>Con Coté. Sitio personal de <Dato valor={datos.nombre} falta="nombre" />, embajadora independiente. FWP, RENÖVA+ y 24BURN son nombres de sus respectivos titulares.</p>
+        <p>Con Coté. Sitio personal de <Dato valor={datos.nombreCompleto} falta="nombre" />, embajadora independiente. FWP, RENÖVA+ y 24BURN son nombres de sus respectivos titulares.</p>
         <p>Publicidad. Suplementos alimentarios, no son medicamentos.</p>
-        <p>Datos de boleta: <Dato valor={datos.datosBoleta} /></p>
+        {datos.datosBoleta && <p>Boleta: {datos.datosBoleta}</p>}
       </footer>
     </>
   );

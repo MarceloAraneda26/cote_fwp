@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { datos, productos } from "../data/sitio";
-import { Dato } from "./Pendiente";
 
 /** Arma el mensaje y abre WhatsApp. No guarda ni envía datos a ningún servidor. */
 export function Contacto() {
@@ -43,8 +42,10 @@ export function Contacto() {
         <div><button className="boton boton-principal" type="submit">Abrir WhatsApp</button></div>
         <p className="t3">El mensaje se abre en tu WhatsApp. Esta página no guarda lo que escribes. No incluyas datos de salud.</p>
       </form>
-      <p>Instagram: <Dato valor={datos.instagram} /></p>
-      <p>Correo: <Dato valor={datos.correo} /></p>
+      {datos.instagram && (
+        <p>Instagram: <a href={`https://www.instagram.com/${datos.instagram}/`} rel="noopener">@{datos.instagram}</a></p>
+      )}
+      {datos.correo && <p>Correo: <a href={`mailto:${datos.correo}`}>{datos.correo}</a></p>}
     </>
   );
 }
